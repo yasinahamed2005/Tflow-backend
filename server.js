@@ -14,9 +14,14 @@ const port = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-  origin: "http://localhost:5173", // your React frontend
-  credentials: true,
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:9090",
+    "https://tflow-frontend-6de0f.web.app"
+  ],
+  credentials: true
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
